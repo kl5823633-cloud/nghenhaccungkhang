@@ -2,208 +2,152 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<title>Anh là Khang | Web Nghe Nhạc</title>
+<title>Anh là Khang • Music Hub</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
-*{box-sizing:border-box;font-family:Arial}
+:root{
+  --c1:#00f2ff;
+  --c2:#ff00ff;
+  --bg:#0b0f1a;
+}
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
 body{
   margin:0;
+  background:linear-gradient(270deg,var(--c1),var(--c2));
+  background-size:400% 400%;
+  animation:bg 10s ease infinite;
   min-height:100vh;
-  background:linear-gradient(270deg,#ff0080,#7928ca,#00c6ff);
-  background-size:600% 600%;
-  animation:bg 12s ease infinite;
-  color:#00ffe1;
 }
 @keyframes bg{
   0%{background-position:0% 50%}
   50%{background-position:100% 50%}
   100%{background-position:0% 50%}
 }
-
-.center{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  height:100vh;
+.overlay{
+  min-height:100vh;
+  background:rgba(0,0,0,.7);
+  color:#fff;
+  padding:20px;
 }
-
 .box{
-  background:rgba(0,0,0,.6);
-  padding:30px;
-  border-radius:18px;
-  box-shadow:0 0 30px #00ffe1;
-  width:330px;
-  text-align:center;
-  animation:pop .6s ease;
-}
-@keyframes pop{
-  from{transform:scale(.7);opacity:0}
-  to{transform:scale(1);opacity:1}
-}
-
-input,button{
-  width:100%;
-  padding:12px;
-  margin:8px 0;
-  border-radius:10px;
-  border:none;
-  outline:none;
-}
-
-button{
-  background:#00ffe1;
-  font-weight:bold;
-  cursor:pointer;
-}
-button:hover{background:#00cbb5}
-
-#app{display:none;padding:15px}
-
-header{
-  text-align:center;
-  margin-bottom:10px;
-}
-
-.search{
-  max-width:700px;
-  margin:15px auto;
-  display:flex;
-  gap:10px;
-}
-
-.player{
   max-width:900px;
   margin:auto;
-  background:rgba(0,0,0,.55);
+  background:#0f1629;
   border-radius:16px;
+  padding:20px;
+  box-shadow:0 0 30px rgba(0,255,255,.25);
+}
+h1{
+  text-align:center;
+  margin:0 0 10px;
+  color:#00f2ff;
+}
+small{opacity:.7}
+input,button{
   padding:12px;
-  animation:fade .5s ease;
+  border-radius:10px;
+  border:none;
+  font-size:16px;
 }
-@keyframes fade{
-  from{opacity:0;transform:translateY(20px)}
-  to{opacity:1;transform:translateY(0)}
+input{
+  width:100%;
+  margin:10px 0;
 }
-
+button{
+  background:#00f2ff;
+  cursor:pointer;
+  font-weight:bold;
+}
+button:hover{opacity:.8}
+.hidden{display:none}
+.role{
+  margin-top:10px;
+  padding:8px;
+  background:#101a33;
+  border-radius:10px;
+}
 iframe{
   width:100%;
-  height:420px;
-  border:none;
+  height:400px;
   border-radius:12px;
+  border:none;
+  margin-top:15px;
 }
-
-.tabs{
-  display:flex;
-  justify-content:center;
-  gap:10px;
-  margin-bottom:10px;
-  flex-wrap:wrap;
-}
-
-footer{
+.footer{
   text-align:center;
+  opacity:.5;
   margin-top:15px;
   font-size:13px;
-  opacity:.7;
 }
 </style>
 </head>
+
 <body>
+<div class="overlay">
 
 <!-- LOGIN -->
-<div id="login" class="center">
-  <div class="box">
-    <h2>🔐 NHẬP KEY MỞ WEB</h2>
-    <input id="key" type="password" placeholder="Nhập key...">
-    <button onclick="login()">MỞ WEB</button>
-    <p id="msg" style="color:#ff8080"></p>
-  </div>
+<div class="box" id="loginBox">
+  <h1>🔒 Khóa Web</h1>
+  <p>Nhập key để mở web</p>
+  <input id="keyInput" placeholder="Nhập key...">
+  <button onclick="login()">MỞ WEB</button>
+  <p id="err" style="color:#ff7070"></p>
 </div>
 
 <!-- APP -->
-<div id="app">
-  <header>
-    <h2>🎵 WEB NGHE NHẠC</h2>
-    <div>Admin: <b>Anh là Khang</b></div>
-  </header>
+<div class="box hidden" id="appBox">
+  <h1>🎧 Anh là Khang</h1>
+  <div class="role" id="roleBox"></div>
 
-  <div class="tabs">
-    <button onclick="setPlatform('youtube')">YouTube</button>
-    <button onclick="setPlatform('soundcloud')">SoundCloud</button>
-    <button onclick="logout()">Logout</button>
+  <h3>🔍 Tìm nhạc (YouTube)</h3>
+  <input id="search" placeholder="Nhập tên bài hát, ca sĩ...">
+  <button onclick="searchMusic()">TÌM</button>
+
+  <iframe id="player"></iframe>
+
+  <div class="footer">
+    Admin tạo bởi: <b>Bố là Khang</b> • Music Hub
   </div>
+</div>
 
-  <div class="search">
-    <input id="song" placeholder="Nhập tên bài hát / ca sĩ...">
-    <button onclick="search()">TÌM</button>
-  </div>
-
-  <div class="player" id="player">
-    <p style="text-align:center;opacity:.7">👉 Nhập tên nhạc để tìm</p>
-  </div>
-
-  <footer>
-    © 2026 | Anh là Khang
-  </footer>
 </div>
 
 <script>
-/* ===== CONFIG ===== */
 const ADMIN_KEY = "ADMINKEY123";
-let platform = "youtube";
+let role = "user";
 
-/* ===== AUTO LOGIN CHECK ===== */
-if(localStorage.getItem("logged") === "true"){
-  showApp();
-}
-
-/* ===== AUTH ===== */
 function login(){
-  const key = document.getElementById("key").value;
+  const key = document.getElementById("keyInput").value.trim();
+  const err = document.getElementById("err");
+
+  if(!key){
+    err.textContent="Chưa nhập key";
+    return;
+  }
+
   if(key === ADMIN_KEY){
-    localStorage.setItem("logged","true");
-    showApp();
+    role = "admin";
   }else{
-    document.getElementById("msg").innerText="❌ Key sai!";
+    role = "user";
   }
+
+  document.getElementById("loginBox").classList.add("hidden");
+  document.getElementById("appBox").classList.remove("hidden");
+
+  document.getElementById("roleBox").innerHTML =
+    role === "admin"
+    ? "👑 Quyền: <b>ADMIN</b>"
+    : "👤 Quyền: <b>USER</b>";
 }
 
-function logout(){
-  localStorage.clear();
-  location.reload();
-}
-
-function showApp(){
-  document.getElementById("login").style.display="none";
-  document.getElementById("app").style.display="block";
-}
-
-/* ===== PLAYER ===== */
-function setPlatform(p){
-  platform = p;
-  document.getElementById("player").innerHTML =
-    `<p style="text-align:center">Đang chọn: <b>${p.toUpperCase()}</b></p>`;
-}
-
-function search(){
-  const q = document.getElementById("song").value.trim();
+function searchMusic(){
+  const q = document.getElementById("search").value.trim();
   if(!q) return;
-
-  if(platform === "youtube"){
-    document.getElementById("player").innerHTML = `
-      <iframe
-        src="https://www.youtube.com/embed?listType=search&list=${encodeURIComponent(q)}"
-        allow="autoplay; encrypted-media"
-        allowfullscreen>
-      </iframe>`;
-  }
-
-  if(platform === "soundcloud"){
-    document.getElementById("player").innerHTML = `
-      <iframe
-        src="https://w.soundcloud.com/player/?url=https://soundcloud.com/search?q=${encodeURIComponent(q)}">
-      </iframe>`;
-  }
+  const url =
+    "https://www.youtube.com/embed?listType=search&list=" +
+    encodeURIComponent(q);
+  document.getElementById("player").src = url;
 }
 </script>
 
