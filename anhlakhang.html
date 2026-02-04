@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Anh là Khang | Web Nghe Nhạc</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box;font-family:Arial}
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(270deg,#ff0080,#7928ca,#00c6ff);
+  background-size:600% 600%;
+  animation:bg 12s ease infinite;
+  color:#00ffe1;
+}
+@keyframes bg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.center{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.box{
+  background:rgba(0,0,0,.6);
+  padding:30px;
+  border-radius:18px;
+  box-shadow:0 0 30px #00ffe1;
+  width:330px;
+  text-align:center;
+  animation:pop .6s ease;
+}
+@keyframes pop{
+  from{transform:scale(.7);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+input,button{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border-radius:10px;
+  border:none;
+  outline:none;
+}
+
+button{
+  background:#00ffe1;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:hover{background:#00cbb5}
+
+#app{display:none;padding:15px}
+
+header{
+  text-align:center;
+  margin-bottom:10px;
+}
+
+.search{
+  max-width:700px;
+  margin:15px auto;
+  display:flex;
+  gap:10px;
+}
+
+.player{
+  max-width:900px;
+  margin:auto;
+  background:rgba(0,0,0,.55);
+  border-radius:16px;
+  padding:12px;
+  animation:fade .5s ease;
+}
+@keyframes fade{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+iframe{
+  width:100%;
+  height:420px;
+  border:none;
+  border-radius:12px;
+}
+
+.tabs{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:10px;
+  flex-wrap:wrap;
+}
+
+footer{
+  text-align:center;
+  margin-top:15px;
+  font-size:13px;
+  opacity:.7;
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="center">
+  <div class="box">
+    <h2>🔐 NHẬP KEY MỞ WEB</h2>
+    <input id="key" type="password" placeholder="Nhập key...">
+    <button onclick="login()">MỞ WEB</button>
+    <p id="msg" style="color:#ff8080"></p>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <header>
+    <h2>🎵 WEB NGHE NHẠC</h2>
+    <div>Admin: <b>Anh là Khang</b></div>
+  </header>
+
+  <div class="tabs">
+    <button onclick="setPlatform('youtube')">YouTube</button>
+    <button onclick="setPlatform('soundcloud')">SoundCloud</button>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <div class="search">
+    <input id="song" placeholder="Nhập tên bài hát / ca sĩ...">
+    <button onclick="search()">TÌM</button>
+  </div>
+
+  <div class="player" id="player">
+    <p style="text-align:center;opacity:.7">👉 Nhập tên nhạc để tìm</p>
+  </div>
+
+  <footer>
+    © 2026 | Anh là Khang
+  </footer>
+</div>
+
+<script>
+/* ===== CONFIG ===== */
+const ADMIN_KEY = "ADMINKEY123";
+let platform = "youtube";
+
+/* ===== AUTO LOGIN CHECK ===== */
+if(localStorage.getItem("logged") === "true"){
+  showApp();
+}
+
+/* ===== AUTH ===== */
+function login(){
+  const key = document.getElementById("key").value;
+  if(key === ADMIN_KEY){
+    localStorage.setItem("logged","true");
+    showApp();
+  }else{
+    document.getElementById("msg").innerText="❌ Key sai!";
+  }
+}
+
+function logout(){
+  localStorage.clear();
+  location.reload();
+}
+
+function showApp(){
+  document.getElementById("login").style.display="none";
+  document.getElementById("app").style.display="block";
+}
+
+/* ===== PLAYER ===== */
+function setPlatform(p){
+  platform = p;
+  document.getElementById("player").innerHTML =
+    `<p style="text-align:center">Đang chọn: <b>${p.toUpperCase()}</b></p>`;
+}
+
+function search(){
+  const q = document.getElementById("song").value.trim();
+  if(!q) return;
+
+  if(platform === "youtube"){
+    document.getElementById("player").innerHTML = `
+      <iframe
+        src="https://www.youtube.com/embed?listType=search&list=${encodeURIComponent(q)}"
+        allow="autoplay; encrypted-media"
+        allowfullscreen>
+      </iframe>`;
+  }
+
+  if(platform === "soundcloud"){
+    document.getElementById("player").innerHTML = `
+      <iframe
+        src="https://w.soundcloud.com/player/?url=https://soundcloud.com/search?q=${encodeURIComponent(q)}">
+      </iframe>`;
+  }
+}
+</script>
+
+</body>
+</html>
